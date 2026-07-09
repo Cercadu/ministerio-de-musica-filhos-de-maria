@@ -1,0 +1,1320 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+    --primary: #4A154B;        /* Roxo Litúrgico Clássico */
+    --secondary: #6B2382;      /* Roxo Médio Vibrante */
+    --accent: #D4AF37;         /* Dourado Nobre */
+    --gold-light: #F3E5AB;     /* Dourado Claro */
+    --light-bg: #FAF6FC;       /* Fundo Claro Purpurado */
+    --text-main: #210826;      /* Texto Principal */
+    --text-muted: #6A5B6E;     /* Texto Secundário */
+    --card-bg: rgba(255, 255, 255, 0.85);
+    --border-color: rgba(74, 21, 75, 0.1);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+    --font-size: 16px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* RESET E BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #FAF6FC 0%, #EFE5F5 100%);
+    color: var(--text-main);
+    font-size: var(--font-size);
+    line-height: 1.6;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 15px;
+    width: 100%;
+}
+
+/* UTILITÁRIOS FLEX/GRID */
+.flex { display: flex; }
+.flex-column { flex-direction: column; }
+.flex-between { justify-content: space-between; }
+.flex-center { justify-content: center; }
+.align-center { align-items: center; }
+.flex-wrap { flex-wrap: wrap; }
+.flex-grow { flex-grow: 1; }
+.gap-5 { gap: 5px; }
+.gap-10 { gap: 10px; }
+.gap-15 { gap: 15px; }
+.gap-20 { gap: 20px; }
+.no-shrink { flex-shrink: 0; }
+
+/* TIPOGRAFIA E TEXTO */
+.bold { font-weight: 600; }
+.font-700 { font-weight: 700; }
+.font-800 { font-weight: 800; }
+.uppercase { text-transform: uppercase; }
+.text-center { text-align: center; }
+.text-justify { text-align: justify; }
+.whitespace-pre-wrap { white-space: pre-wrap; }
+.line-height-1-6 { line-height: 1.6; }
+.text-primary { color: var(--primary); }
+.text-secondary { color: var(--secondary); }
+.text-gold { color: var(--accent); }
+.text-red { color: #d32f2f; }
+.size-11 { font-size: 11px; }
+.size-12 { font-size: 12px; }
+.size-13 { font-size: 13px; }
+.size-14 { font-size: 14px; }
+.size-16 { font-size: 16px; }
+.size-20 { font-size: 20px; }
+.size-40 { font-size: 40px; }
+.margin-bottom-5 { margin-bottom: 5px; }
+.margin-bottom-10 { margin-bottom: 10px; }
+.margin-bottom-15 { margin-bottom: 15px; }
+.margin-bottom-20 { margin-bottom: 20px; }
+.margin-top-10 { margin-top: 10px; }
+.margin-top-20 { margin-top: 20px; }
+.padding-5 { padding: 5px; }
+.padding-10 { padding: 10px; }
+.padding-15 { padding: 15px; }
+.padding-20 { padding: 20px; }
+.padding-horizontal-8 { padding-left: 8px; padding-right: 8px; }
+.border-top { border-top: 1px solid var(--border-color); }
+.border-bottom { border-bottom: 1px solid var(--border-color); }
+.border-bottom-dash { border-bottom: 1px dashed var(--border-color); }
+.border-radius-8 { border-radius: 8px; }
+.border-radius-20 { border-radius: 20px; }
+.pointer { cursor: pointer; }
+.pointer-hover:hover { transform: translateY(-2px); transition: var(--transition); }
+.gray { color: var(--text-muted); }
+.hidden { display: none !important; }
+.text-monospace { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+.text-sm { font-size: 13px; }
+.bg-light-trans { background: rgba(255, 255, 255, 0.4); }
+.radius-round { border-radius: 20px; }
+
+/* BANNER PRINCIPAL */
+.main-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 18px 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(74, 21, 75, 0.2);
+    border-bottom: 4px solid var(--accent);
+    position: relative;
+    overflow: hidden;
+}
+
+.main-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.main-banner h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    margin-bottom: 5px;
+}
+
+.main-banner h2 {
+    font-size: 1.1rem;
+    font-weight: 400;
+    opacity: 0.9;
+    letter-spacing: 0.5px;
+}
+
+.admin-mode-badge {
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    background: rgba(212, 175, 55, 0.95);
+    color: #210826;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+@media (max-width: 480px) {
+    .admin-mode-badge {
+        top: 8px;
+        right: 8px;
+        font-size: 9px;
+        padding: 3px 8px;
+    }
+}
+
+/* NAVEGAÇÃO E ABAS */
+.tabs-navigation {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 6px;
+    border-radius: 16px;
+    border: 1px solid var(--border-color);
+}
+
+.tab-btn {
+    flex: 1;
+    border: none;
+    background: transparent;
+    padding: 12px 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.tab-btn:hover {
+    color: var(--primary);
+    background: rgba(107, 35, 130, 0.05);
+}
+
+.tab-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(74, 21, 75, 0.15);
+}
+
+/* BARRA DE BUSCA E FILTROS */
+.search-filter-container {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    padding: 15px;
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    margin-bottom: 20px;
+    gap: 12px;
+}
+
+.search-input-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.search-input-wrapper i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    padding: 12px 15px 12px 42px;
+    border: 1.5px solid rgba(74, 21, 75, 0.15);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.search-input-wrapper input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(107, 35, 130, 0.15);
+}
+
+/* BOTÕES */
+.btn {
+    border: none;
+    padding: 12px 24px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    box-shadow: 0 4px 15px rgba(74, 21, 75, 0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(74, 21, 75, 0.3);
+}
+
+.btn-secondary {
+    background: rgba(107, 35, 130, 0.08);
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    background: rgba(107, 35, 130, 0.15);
+}
+
+.btn-danger {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.btn-danger:hover {
+    background: #ffcdd2;
+}
+
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    border-radius: 8px;
+}
+
+.btn-icon {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    padding: 8px;
+    border-radius: 50%;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-icon:hover {
+    background: rgba(0,0,0,0.05);
+    color: var(--primary);
+}
+
+/* GLASS PANEL PANELS */
+.glass-panel {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+}
+
+/* CARDS DE MISSA */
+.mass-card {
+    border-left: 5px solid var(--accent);
+}
+
+.mass-song-item {
+    transition: var(--transition);
+}
+
+.mass-song-item:hover {
+    background: rgba(107, 35, 130, 0.02);
+}
+
+.moment-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+.singer-tag {
+    font-size: 0.8rem;
+    color: var(--secondary);
+    font-weight: 500;
+    margin-top: 2px;
+}
+
+.song-obs {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 1px;
+}
+
+.song-key-badge {
+    background: var(--accent);
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    box-shadow: 0 2px 5px rgba(212, 175, 55, 0.3);
+}
+
+/* FILTRO DE TAGS */
+.tag-filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tag-filters::-webkit-scrollbar {
+    height: 4px;
+}
+
+.tag-filters::-webkit-scrollbar-thumb {
+    background-color: var(--text-muted);
+    border-radius: 10px;
+}
+
+.filter-btn.active {
+    background: var(--secondary);
+    color: white;
+}
+
+/* CARDS DE MÚSICA */
+.song-card {
+    border-left: 4px solid var(--primary);
+    transition: var(--transition);
+}
+
+.tag-badge {
+    background: rgba(107, 35, 130, 0.05);
+    color: var(--secondary);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* MODAIS */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(33, 8, 38, 0.5);
+    backdrop-filter: blur(5px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    transition: var(--transition);
+}
+
+.modal-container {
+    background: white;
+    width: 100%;
+    max-width: 600px;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    overflow: hidden;
+    animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h3 {
+    font-weight: 700;
+    font-size: 1.25rem;
+}
+
+.modal-body {
+    padding: 20px;
+    max-height: 75vh;
+    overflow-y: auto;
+}
+
+/* FORMULÁRIOS */
+.form-group {
+    margin-bottom: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid rgba(74, 21, 75, 0.15);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(107, 35, 130, 0.12);
+}
+
+textarea.form-control {
+    resize: vertical;
+    min-height: 120px;
+}
+
+/* ============================================================================
+/* NOVO INTERACTIVE SONG READER (MODO LIMPO E SEM OBSTRUÇÃO)
+/* ============================================================================ */
+.song-reader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--light-bg);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+/* Barra de ações rápida flutuante e compacta no topo */
+.reader-quick-actions {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2200;
+    pointer-events: none; /* Deixa passar cliques na cifra por baixo se necessário */
+}
+
+.reader-header {
+    background: white;
+    padding: 15px 20px;
+    border-bottom: 1.5px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.reader-toolbar {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 20px;
+    gap: 15px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.toolbar-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-color);
+    padding-right: 15px;
+    flex-shrink: 0;
+}
+
+.toolbar-group:last-child {
+    border-right: none;
+    padding-right: 0;
+}
+
+/* ÁREA DE CIFRAS AJUSTADA (TELA CHEIA) */
+.reader-lyrics-scrollable {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding: 80px 20px 150px 20px; /* Margem superior generosa para dar espaço aos botões iniciais flutuantes */
+    scroll-behavior: smooth;
+}
+
+.reader-song-header {
+    max-width: 700px;
+    margin: 0 auto 20px auto;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--accent, #D4AF37);
+}
+.reader-song-header-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+.reader-song-header-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+.reader-song-header-cantor {
+    color: var(--text-muted, #6A5B6E);
+}
+.reader-song-header-tom {
+    color: var(--accent, #D4AF37);
+}
+
+.reader-lyrics-box {
+    max-width: 700px;
+    margin: 0 auto;
+    white-space: pre-wrap;
+    line-height: 2.0;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 1.15rem;
+    color: var(--text-main);
+    padding-bottom: 150px;
+}
+
+/* RENDERIZADOR DE ACORDES E SEÇÕES */
+.chord {
+    color: #1b8029;
+    font-weight: 700;
+    background: rgba(27, 128, 41, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin: 0 2px;
+    display: inline-block;
+}
+
+.section-label {
+    color: var(--accent);
+    font-weight: 800;
+    display: block;
+    margin-top: 20px;
+    margin-bottom: 5px;
+    border-bottom: 1px dashed rgba(212, 175, 55, 0.4);
+    font-size: 1rem;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* WIDGET DE VELOCIDADE DO SCROLL */
+.speed-slider-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.speed-slider-wrapper label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.speed-slider-wrapper input[type="range"] {
+    width: 80px;
+    accent-color: var(--primary);
+}
+
+/* MODO PALCO (STAGE MODE) */
+.song-reader-overlay.stage-mode {
+    background: #0B030F;
+    color: #FAF4FE;
+}
+
+.song-reader-overlay.stage-mode .reader-header {
+    background: #14071C;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.song-reader-overlay.stage-mode .reader-header h2 {
+    color: white;
+}
+
+.song-reader-overlay.stage-mode .reader-toolbar {
+    background: #1B0C25;
+    border-bottom-color: rgba(255, 255, 255, 0.05);
+}
+
+.song-reader-overlay.stage-mode .reader-toolbar button {
+    color: #DFCCF2;
+}
+
+.song-reader-overlay.stage-mode .reader-toolbar button:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.song-reader-overlay.stage-mode .toolbar-group {
+    border-right-color: rgba(255, 255, 255, 0.08);
+}
+
+.song-reader-overlay.stage-mode .reader-lyrics-box {
+    color: #EFE4F5;
+}
+
+.song-reader-overlay.stage-mode .chord {
+    color: #81c784;
+    background: rgba(129, 199, 132, 0.15);
+}
+
+.song-reader-overlay.stage-mode .section-label {
+    color: #B388FF;
+    border-bottom-color: rgba(179, 136, 255, 0.2);
+}
+
+/* MANUAL DE MIGRAÇÃO SUPABASE */
+.supabase-guide {
+    background: #0c1c12;
+    border-left: 4px solid #10b981;
+    color: #d1fae5;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+
+.supabase-guide h4 {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.supabase-guide ul {
+    margin-left: 20px;
+    margin-top: 5px;
+}
+
+/* Linha de Cifras (Acima da Letra) */
+.chord-line {
+    color: #1b8029;
+    font-weight: 700;
+    margin-bottom: -5px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    line-height: 1.2;
+    white-space: pre;
+}
+
+.chord-line .chord {
+    background: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: #1b8029 !important;
+    display: inline !important;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.lyric-line {
+    margin-bottom: 12px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+/* Estilos para o Roteiro do Folheto */
+.pamphlet-section-title {
+    border-bottom: 2px solid var(--accent);
+    padding-bottom: 4px;
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pamphlet-liturgy-prayer {
+    border-left: 3px solid rgba(107, 35, 130, 0.3);
+    background: rgba(107, 35, 130, 0.03);
+    padding: 10px 15px;
+    border-radius: 8px;
+    line-height: 1.5;
+}
+
+.pamphlet-reading-box {
+    border-left: 4px solid var(--primary);
+    background: white;
+}
+
+.pamphlet-song-card {
+    transition: var(--transition);
+}
+
+.pamphlet-song-card:hover {
+    background: rgba(212, 175, 55, 0.1) !important;
+    transform: translateX(5px);
+}
+
+.pamphlet-song-empty {
+    transition: var(--transition);
+}
+
+/* Ajustes no Modo Palco para Cifras acima da letra */
+.song-reader-overlay.stage-mode .chord-line {
+    color: #81c784;
+}
+
+.song-reader-overlay.stage-mode .chord-line .chord {
+    color: #81c784 !important;
+}
+
+.song-reader-overlay.stage-mode .pamphlet-reading-box {
+    background: #14071C;
+    border-left-color: #B388FF;
+}
+
+/* TAGS COM CHECKBOXES */
+.tags-checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 6px;
+    padding: 10px;
+    background: rgba(74, 21, 75, 0.03);
+    border: 1.5px solid rgba(74, 21, 75, 0.12);
+    border-radius: 10px;
+    margin-bottom: 4px;
+}
+
+.tag-checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-main);
+    padding: 4px 8px;
+    border-radius: 20px;
+    transition: background 0.15s;
+    user-select: none;
+}
+
+.tag-checkbox-label:hover {
+    background: rgba(74, 21, 75, 0.08);
+}
+
+.tag-checkbox-label input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+/* SELETOR DE MÚSICA NO VÍNCULO */
+.vinc-musica-lista {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1.5px solid rgba(74, 21, 75, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 8px;
+    margin-top: 10px;
+}
+
+.vinc-musica-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 6px;
+    transition: var(--transition);
+    border: 1.5px solid rgba(74, 21, 75, 0.05);
+    background: white;
+}
+
+.vinc-musica-item:hover {
+    background: rgba(212, 175, 55, 0.08);
+    border-color: rgba(212, 175, 55, 0.3);
+    transform: translateY(-1px);
+}
+
+.vinc-musica-item.selected {
+    background: rgba(212, 175, 55, 0.18);
+    border-color: var(--accent);
+    font-weight: bold;
+    box-shadow: 0 2px 8px rgba(212, 175, 55, 0.2);
+}
+
+.vinc-musica-item .song-title-col {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vinc-musica-item .song-title {
+    color: var(--primary);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.vinc-musica-item .song-tags {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.vinc-musica-item .song-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.vinc-musica-item .song-key {
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 12px;
+}
+
+.edit-roteiro-item, .move-roteiro-item, .delete-roteiro-item {
+    transition: var(--transition);
+    cursor: pointer;
+}
+.edit-roteiro-item:hover {
+    color: var(--primary);
+    transform: scale(1.2);
+}
+.delete-roteiro-item:hover {
+    color: #c62828;
+    transform: scale(1.2);
+}
+.move-roteiro-item:hover {
+    color: var(--secondary);
+    transform: scale(1.25);
+}
+
+/* CALENDÁRIO E AGENDA INLINE */
+.calendar-agenda-header {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--glass-shadow);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 10px 15px;
+}
+.agenda-inline-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.agenda-inline-item label {
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+    font-size: 0.8rem;
+}
+.agenda-inline-item .form-control {
+    background: white;
+    border: 1px solid rgba(74, 21, 75, 0.15);
+    color: var(--text-main);
+    font-weight: 500;
+    height: 34px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+}
+.agenda-inline-item .form-control:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 2px rgba(107, 35, 130, 0.1);
+}
+.agenda-divider {
+    border-left: 1px solid rgba(74, 21, 75, 0.15);
+    height: 24px;
+    margin: 0 5px;
+    flex-shrink: 0;
+}
+
+.today-date-top {
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: -10px;
+    margin-bottom: 20px;
+    background: rgba(255, 255, 255, 0.7);
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: block;
+    width: max-content;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid rgba(74, 21, 75, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.pwa-install-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 12px;
+    padding: 10px 14px;
+    margin-bottom: 15px;
+}
+.pwa-install-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.event-select-grow {
+    flex-grow: 1;
+}
+
+.active-mass-select {
+    max-width: 300px; 
+    flex-grow: 1; 
+    min-width: 180px;
+}
+
+.scroll-y-custom {
+    max-height: 80px; 
+    overflow-y: auto; 
+    padding: 2px;
+}
+
+/* ========================================== */
+/* MEDIA QUERIES TOTALMENTE CORRIGIDAS        */
+/* ========================================== */
+@media (max-width: 768px) {
+    /* Menu Principal Superior */
+    .tabs-navigation {
+        gap: 6px;
+        padding: 4px;
+    }
+    
+    .tab-btn {
+        font-size: 0.8rem;
+        padding: 10px 4px;
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+    
+    .tab-btn span {
+        display: block;
+    }
+
+    /* Cabeçalho da Agenda */
+    .calendar-agenda-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .agenda-divider {
+        display: none;
+    }
+    .agenda-inline-item {
+        justify-content: space-between;
+        width: 100%;
+    }
+    .agenda-inline-item .form-control {
+        width: 65% !important;
+    }
+    .active-mass-select {
+        max-width: 100%;
+    }
+
+    /* Utilitários Utilitários de Layout Mobile */
+    .mobile-column {
+        flex-direction: column;
+        align-items: stretch !important;
+    }
+    
+    /* Modais Visuais */
+    .modal-footer-buttons {
+        flex-direction: column-reverse;
+    }
+    
+    .modal-footer-buttons .btn {
+        width: 100%;
+    }
+
+    /* Barra de Ferramentas do Leitor de Cifras */
+    .reader-toolbar {
+        flex-wrap: nowrap;
+        padding: 10px 15px;
+        gap: 12px;
+    }
+    
+    .toolbar-group {
+        border-right: 1px solid rgba(74, 21, 75, 0.15) !important;
+        padding-right: 12px !important;
+    }
+    
+    .toolbar-group:last-child {
+        border-right: none !important;
+        padding-right: 0 !important;
+    }
+
+    /* Ajustes Gerais de Tipografia em Telas Pequenas */
+    .main-banner h1 {
+        font-size: 1.6rem;
+    }
+    .main-banner h2 {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* ============================================================================
+/* NOVO INTERACTIVE SONG READER (MODO LIMPO E SEM OBSTRUÇÃO)
+/* ============================================================================ */
+.song-reader-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: var(--light-bg);
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+/* Barra de ações rápida flutuante e compacta no topo */
+.reader-quick-actions {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 2200;
+    pointer-events: none; /* Deixa passar cliques na cifra por baixo se necessário */
+}
+
+.btn-quick {
+    pointer-events: auto;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    backdrop-filter: blur(8px);
+    color: var(--primary);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: var(--transition);
+    font-size: 1.1rem;
+}
+
+.btn-quick:hover, .btn-quick.active {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.btn-hamburger {
+    margin-left: auto; /* Empurra o hambúrguer para o canto direito */
+    background: var(--card-bg);
+    color: var(--secondary);
+    border-color: rgba(107, 35, 130, 0.2);
+}
+
+/* Slider de velocidade ultra compacto */
+.speed-slider-quick {
+    pointer-events: auto;
+    background: var(--card-bg);
+    border: 1.5px solid var(--border-color);
+    backdrop-filter: blur(8px);
+    padding: 0 15px;
+    height: 44px;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    color: var(--text-muted);
+}
+
+.speed-slider-quick input[type="range"] {
+    width: 70px;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* MENU LATERAL EXPANDÍVEL (SIDEBAR HAMBÚRGUER) */
+.reader-sidebar-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 320px;
+    height: 100vh;
+    background: white;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.15);
+    z-index: 2500;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.reader-sidebar-menu.sidebar-hidden {
+    transform: translateX(100%);
+}
+
+.sidebar-header {
+    padding: 20px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-header h3 { font-size: 1.2rem; font-weight: 700; }
+.sidebar-header .btn-icon { color: white; }
+
+.sidebar-body {
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+
+
+
+
+.sidebar-info-song h2 { font-size: 1.3rem; margin-bottom: 5px; color: var(--primary); font-weight: 700;}
+.sidebar-divider { border: 0; border-top: 1px dashed var(--border-color); }
+.sidebar-group { display: flex; flex-direction: column; gap: 8px; }
+.var-btn-stage { background: rgba(74, 21, 75, 0.06); color: var(--primary); }
+
+/* AJUSTES NO MODO PALCO (STAGE MODE ESCURO) */
+.song-reader-overlay.stage-mode {
+    background: #06010A;
+}
+.song-reader-overlay.stage-mode .btn-quick,
+.song-reader-overlay.stage-mode .speed-slider-quick {
+    background: rgba(30, 15, 40, 0.85);
+    border-color: rgba(255, 255, 255, 0.1);
+    color: #DFCCF2;
+}
+.song-reader-overlay.stage-mode .btn-quick:hover,
+.song-reader-overlay.stage-mode .btn-quick.active {
+    background: #81c784;
+    color: #06010A;
+}
+.song-reader-overlay.stage-mode .reader-sidebar-menu {
+    background: #14071C;
+    color: white;
+}
+.song-reader-overlay.stage-mode .reader-sidebar-menu #reader-song-title { color: #EFE4F5; }
+.song-reader-overlay.stage-mode .btn-secondary { background: rgba(255,255,255,0.08); color: #EFE4F5; }
+.song-reader-overlay.stage-mode .chord-line,
+.song-reader-overlay.stage-mode .chord-line .chord { color: #81c784 !important; }
+.song-reader-overlay.stage-mode .reader-lyrics-box { color: #EFE4F5; }
+.song-reader-overlay.stage-mode .section-label { color: #B388FF; }
+.song-reader-overlay.stage-mode .reader-song-header-title { color: #EFE4F5; }
+.song-reader-overlay.stage-mode .reader-song-header-cantor { color: #C9BEDB; }
+.song-reader-overlay.stage-mode .reader-song-header { border-bottom-color: #B388FF; }
+
+@media (max-width: 480px) {
+    .reader-sidebar-menu {
+        width: 100vw; /* Ocupa tela inteira se expandido no mobile muito pequeno */
+    }
+    .speed-slider-quick {
+        padding: 0 8px;
+    }
+    .speed-slider-quick input[type="range"] {
+        width: 50px; /* Encurta um pouco para caber tudo em telas pequenas */
+    }
+}
+
+/* ============================================================================ */
+/* TONS ESPECÍFICOS CADASTRADOS NA MÚSICA (LEITOR E FORMULÁRIO)                */
+/* ============================================================================ */
+.tom-alternativo-row .form-control {
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+/* ============================================================================ */
+/* SINCRONIZAÇÃO EM TEMPO REAL (STATUS + BADGE)                                */
+/* ============================================================================ */
+.sync-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+.sync-status.ok {
+    background: rgba(16, 185, 129, 0.12);
+    color: #10b981;
+}
+.sync-status.pending {
+    background: rgba(212, 160, 23, 0.15);
+    color: #b8860b;
+}
+
+/* ============================================================================ */
+/* REORDENAÇÃO DO ROTEIRO POR ARRASTAR-E-SOLTAR                                */
+/* ============================================================================ */
+.roteiro-drag-zone {
+    display: flex;
+    flex-direction: column;
+}
+.roteiro-drag-item {
+    position: relative;
+    padding-left: 26px;
+}
+.roteiro-drag-handle {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted, #999);
+    cursor: grab;
+    touch-action: none;
+    padding: 10px 6px;
+    font-size: 14px;
+    z-index: 2;
+}
+.roteiro-drag-handle:active {
+    cursor: grabbing;
+}
+.roteiro-drag-item.dragging {
+    opacity: 0.5;
+    outline: 2px dashed var(--accent, #D4AF37);
+    border-radius: 8px;
+}
